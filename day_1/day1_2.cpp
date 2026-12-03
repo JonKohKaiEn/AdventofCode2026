@@ -1,9 +1,8 @@
-#include <iostream>
+#include <algorithm>
 #include <fstream>
-#include <string>
+#include <iostream>
 #include <unordered_map>
 #include <vector>
-#include <algorithm>
 
 int main() {
   std::ifstream InputFile("day1_input.txt");
@@ -16,9 +15,8 @@ int main() {
 
   std::vector<std::pair<int, int>> l(counter.begin(), counter.end());
   std::partial_sort(
-    l.begin(), l.begin() + 3, l.end(),
-    [](const auto& a, const auto& b) { return a.second < b.second; }
-  );
+      l.begin(), l.begin() + 3, l.end(),
+      [](const auto &a, const auto &b) { return a.second < b.second; });
 
   int product = 1;
   for (int i = 0; i < 3; i++) {
